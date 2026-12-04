@@ -19,7 +19,16 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+      - name: Installer Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
 
+      - name: Creer les fichiers Android
+        run: flutter create --platforms=android --project-name=codege_studio_audio_ia .
+
+      - name: Installer les dependances
+        run: flutter pub get
       - name: Installer les dependances
         run: flutter pub get
 
